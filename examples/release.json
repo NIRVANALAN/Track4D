@@ -1,0 +1,10 @@
+{
+  "repo_id": "yslan/Track4D-2026",
+  "revision": "df7019c0163a168058116d54a136b3653f5bad34",
+  "prefix": "release_examples/20261107",
+  "manifest_sha256": {
+    "demos": "2056b8dadfc15f1f72ffd1423c69780461d58861a741bbe58ae9a43fbf778315",
+    "scoring": "de0b11dc64e51edd101dd6c6cd76cd98a9ac00276897b91f86892914b5c9391f",
+    "train_debug": "4a5e34e4d31031cb9b4c7d938599f4dc4cfb558d04c8b420ec3a430454515b63"
+  }
+}

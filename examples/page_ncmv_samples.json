@@ -1,0 +1,239 @@
+{
+  "model": "Independent Wan2.1-T2V-14B NCMV, step4000",
+  "samples": [
+    {
+      "clip": "bear",
+      "input": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/bear/input.mp4",
+      "prediction": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/bear/ncmv.mp4",
+      "checkpoint_sha256": "602325eeb842d053f9479b2a54d9b79341c78bfe388fd2228b9ebf4a816976a8",
+      "steps": 50,
+      "seed": 42,
+      "inference_wh": [
+        512,
+        512
+      ],
+      "resize": "direct whole-frame stretch; no crop/padding"
+    },
+    {
+      "clip": "basketball_13",
+      "input": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/basketball_13/input.mp4",
+      "prediction": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/basketball_13/ncmv.mp4",
+      "checkpoint_sha256": "602325eeb842d053f9479b2a54d9b79341c78bfe388fd2228b9ebf4a816976a8",
+      "steps": 50,
+      "seed": 42,
+      "inference_wh": [
+        512,
+        512
+      ],
+      "resize": "direct whole-frame stretch; no crop/padding"
+    },
+    {
+      "clip": "car-shadow",
+      "input": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/car-shadow/input.mp4",
+      "prediction": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/car-shadow/ncmv.mp4",
+      "checkpoint_sha256": "602325eeb842d053f9479b2a54d9b79341c78bfe388fd2228b9ebf4a816976a8",
+      "steps": 50,
+      "seed": 42,
+      "inference_wh": [
+        512,
+        512
+      ],
+      "resize": "direct whole-frame stretch; no crop/padding"
+    },
+    {
+      "clip": "horsejump-high",
+      "input": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/horsejump-high/input.mp4",
+      "prediction": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/horsejump-high/ncmv.mp4",
+      "checkpoint_sha256": "602325eeb842d053f9479b2a54d9b79341c78bfe388fd2228b9ebf4a816976a8",
+      "steps": 50,
+      "seed": 42,
+      "inference_wh": [
+        512,
+        512
+      ],
+      "resize": "direct whole-frame stretch; no crop/padding"
+    },
+    {
+      "clip": "paragliding-launch",
+      "input": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/paragliding-launch/input.mp4",
+      "prediction": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/paragliding-launch/ncmv.mp4",
+      "checkpoint_sha256": "602325eeb842d053f9479b2a54d9b79341c78bfe388fd2228b9ebf4a816976a8",
+      "steps": 50,
+      "seed": 42,
+      "inference_wh": [
+        512,
+        512
+      ],
+      "resize": "direct whole-frame stretch; no crop/padding"
+    },
+    {
+      "clip": "rhino",
+      "input": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/rhino/input.mp4",
+      "prediction": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/rhino/ncmv.mp4",
+      "checkpoint_sha256": "602325eeb842d053f9479b2a54d9b79341c78bfe388fd2228b9ebf4a816976a8",
+      "steps": 50,
+      "seed": 42,
+      "inference_wh": [
+        512,
+        512
+      ],
+      "resize": "direct whole-frame stretch; no crop/padding"
+    },
+    {
+      "clip": "cows",
+      "input": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/cows/input.mp4",
+      "prediction": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/cows/ncmv.mp4",
+      "checkpoint_sha256": "602325eeb842d053f9479b2a54d9b79341c78bfe388fd2228b9ebf4a816976a8",
+      "steps": 50,
+      "seed": 42,
+      "inference_wh": [
+        512,
+        512
+      ],
+      "resize": "direct whole-frame stretch; no crop/padding"
+    },
+    {
+      "clip": "blackswan",
+      "input": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/blackswan/input.mp4",
+      "prediction": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/blackswan/ncmv.mp4",
+      "checkpoint_sha256": "602325eeb842d053f9479b2a54d9b79341c78bfe388fd2228b9ebf4a816976a8",
+      "steps": 50,
+      "seed": 42,
+      "inference_wh": [
+        512,
+        512
+      ],
+      "resize": "direct whole-frame stretch; no crop/padding"
+    },
+    {
+      "clip": "boat",
+      "input": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/boat/input.mp4",
+      "prediction": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/boat/ncmv.mp4",
+      "checkpoint_sha256": "602325eeb842d053f9479b2a54d9b79341c78bfe388fd2228b9ebf4a816976a8",
+      "steps": 50,
+      "seed": 42,
+      "inference_wh": [
+        512,
+        512
+      ],
+      "resize": "direct whole-frame stretch; no crop/padding"
+    },
+    {
+      "clip": "dance-twirl",
+      "input": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/dance-twirl/input.mp4",
+      "prediction": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/dance-twirl/ncmv.mp4",
+      "checkpoint_sha256": "602325eeb842d053f9479b2a54d9b79341c78bfe388fd2228b9ebf4a816976a8",
+      "steps": 50,
+      "seed": 42,
+      "inference_wh": [
+        512,
+        512
+      ],
+      "resize": "direct whole-frame stretch; no crop/padding"
+    },
+    {
+      "clip": "drift-chicane",
+      "input": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/drift-chicane/input.mp4",
+      "prediction": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/drift-chicane/ncmv.mp4",
+      "checkpoint_sha256": "602325eeb842d053f9479b2a54d9b79341c78bfe388fd2228b9ebf4a816976a8",
+      "steps": 50,
+      "seed": 42,
+      "inference_wh": [
+        512,
+        512
+      ],
+      "resize": "direct whole-frame stretch; no crop/padding"
+    },
+    {
+      "clip": "drift-turn",
+      "input": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/drift-turn/input.mp4",
+      "prediction": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/drift-turn/ncmv.mp4",
+      "checkpoint_sha256": "602325eeb842d053f9479b2a54d9b79341c78bfe388fd2228b9ebf4a816976a8",
+      "steps": 50,
+      "seed": 42,
+      "inference_wh": [
+        512,
+        512
+      ],
+      "resize": "direct whole-frame stretch; no crop/padding"
+    },
+    {
+      "clip": "kite-surf",
+      "input": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/kite-surf/input.mp4",
+      "prediction": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/kite-surf/ncmv.mp4",
+      "checkpoint_sha256": "602325eeb842d053f9479b2a54d9b79341c78bfe388fd2228b9ebf4a816976a8",
+      "steps": 50,
+      "seed": 42,
+      "inference_wh": [
+        512,
+        512
+      ],
+      "resize": "direct whole-frame stretch; no crop/padding"
+    },
+    {
+      "clip": "motocross-jump",
+      "input": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/motocross-jump/input.mp4",
+      "prediction": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/motocross-jump/ncmv.mp4",
+      "checkpoint_sha256": "602325eeb842d053f9479b2a54d9b79341c78bfe388fd2228b9ebf4a816976a8",
+      "steps": 50,
+      "seed": 42,
+      "inference_wh": [
+        512,
+        512
+      ],
+      "resize": "direct whole-frame stretch; no crop/padding"
+    },
+    {
+      "clip": "parkour",
+      "input": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/parkour/input.mp4",
+      "prediction": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/parkour/ncmv.mp4",
+      "checkpoint_sha256": "602325eeb842d053f9479b2a54d9b79341c78bfe388fd2228b9ebf4a816976a8",
+      "steps": 50,
+      "seed": 42,
+      "inference_wh": [
+        512,
+        512
+      ],
+      "resize": "direct whole-frame stretch; no crop/padding"
+    },
+    {
+      "clip": "soapbox",
+      "input": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/soapbox/input.mp4",
+      "prediction": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/soapbox/ncmv.mp4",
+      "checkpoint_sha256": "602325eeb842d053f9479b2a54d9b79341c78bfe388fd2228b9ebf4a816976a8",
+      "steps": 50,
+      "seed": 42,
+      "inference_wh": [
+        512,
+        512
+      ],
+      "resize": "direct whole-frame stretch; no crop/padding"
+    },
+    {
+      "clip": "stunt",
+      "input": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/stunt/input.mp4",
+      "prediction": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/stunt/ncmv.mp4",
+      "checkpoint_sha256": "602325eeb842d053f9479b2a54d9b79341c78bfe388fd2228b9ebf4a816976a8",
+      "steps": 50,
+      "seed": 42,
+      "inference_wh": [
+        512,
+        512
+      ],
+      "resize": "direct whole-frame stretch; no crop/padding"
+    },
+    {
+      "clip": "surf",
+      "input": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/surf/input.mp4",
+      "prediction": "https://huggingface.co/yslan/track4d-media/resolve/c483547ebd5ce245c93d33239a0faac877206281/project_page/media_20261026_representations_fullframe/representations/surf/ncmv.mp4",
+      "checkpoint_sha256": "602325eeb842d053f9479b2a54d9b79341c78bfe388fd2228b9ebf4a816976a8",
+      "steps": 50,
+      "seed": 42,
+      "inference_wh": [
+        512,
+        512
+      ],
+      "resize": "direct whole-frame stretch; no crop/padding"
+    }
+  ]
+}

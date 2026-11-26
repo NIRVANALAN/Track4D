@@ -1,0 +1,53 @@
+run:
+  script: examples/wanvideo/model_inference/infer_vdpm_trackvid_davis_stream3r.py
+  accelerate_config: examples/accelerate_configs/accelerate_config-bf16-1gpu.yaml
+  gpus: "0"
+  num_processes: 1
+  num_machines: 1
+  main_process_port: 0
+  env:
+    PYTORCH_ALLOC_CONF: expandable_segments:True
+    TOKENIZERS_PARALLELISM: "false"
+    TRACK4D_FLASH_ATTN_PROVIDER: fa2
+    DIFFSYNTH_LOCAL_FILES_ONLY: "true"
+    DIFFSYNTH_SKIP_DOWNLOAD: "true"
+    DIFFSYNTH_REDIRECT_COMMON_FILES: "false"
+
+train:
+  source_specs: [casual_figure2_window03::video::assets/ncmv/casual_figure2_window03_rgb_512x512x49.mp4]
+  output_dir: outputs/ncmv
+  lora_checkpoint: ${oc.env:TRACK4D_NCMV_CHECKPOINT,hf://yslan/Track4D-2026/ncmv/wan21_t2v_14b_512x512x49_lora_r64_step4000.safetensors}
+  lora_rank: 64
+  lora_alpha: 1.0
+  model_id: ${oc.env:WAN21_T2V_ROOT,models/Wan2.1-T2V-14B}
+  dit_pattern: diffusion_pytorch_model*.safetensors
+  t5_pattern: models_t5_umt5-xxl-enc-bf16.pth
+  vae_pattern: Wan2.1_VAE.pth
+  tokenizer_pattern: google/umt5-xxl/
+  redirect_common_files: 0
+  num_frames: 49
+  resolution: [512, 512]
+  resize_mode: center_crop
+  prompt: >-
+    A geometric coordinate-map video of a dynamic 3D scene. Every visible 3D
+    location is assigned a deterministic solid color based on its world-space
+    position, and that color remains permanently attached to the same physical
+    location throughout the video. The colors represent 3D correspondence
+    rather than image coordinates, so they remain temporally consistent as
+    objects and the camera move. Sharp geometric boundaries, flat colors, no
+    textures, no gradients, no lighting effects, no reflections, no shadows,
+    no flickering, no color drift, no extra objects, and a clean high-contrast
+    visualization of the underlying 3D scene.
+  negative_prompt: ""
+  seed: 42
+  device: cuda
+  video_fps: 16
+  video_quality: 8
+  trackvid_quality: 10
+  num_inference_steps: 50
+  cfg_scale: 1.0
+  v2v_source_cfg_scale: 3.0
+  sigma_shift: 5.0
+  denoising_strength: 1.0
+  tiled: 0
+  limit: -1

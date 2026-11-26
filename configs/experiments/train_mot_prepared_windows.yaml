@@ -1,0 +1,38 @@
+# Portable supervised continuation. Explicit TRAIN windows, not benchmark clips.
+run:
+  script: scripts/mot/train.py
+  accelerate_config: examples/accelerate_configs/accelerate_config-bf16-2gpu.yaml
+  gpus: "0,1"
+  num_processes: 2
+  main_process_port: 0
+  env:
+    TRACK4D_FLASH_ATTN_PROVIDER: fa2
+    DISABLE_FLASH_ATTN_3: "1"
+    DIFFSYNTH_LOCAL_FILES_ONLY: "true"
+    DIFFSYNTH_SKIP_DOWNLOAD: "true"
+    OMP_NUM_THREADS: "4"
+train:
+  wan_root: ${oc.env:WAN22_ROOT,models/Wan2.2-TI2V-5B}
+  t5_path: ${oc.env:WAN_T5_PATH,models/models_t5_umt5-xxl-enc-bf16.safetensors}
+  vae_path: ${oc.env:WAN22_VAE_PATH,models/Wan2.2_VAE.safetensors}
+  tokenizer_path: ${oc.env:WAN_TOKENIZER_ROOT,models/google/umt5-xxl}
+  checkpoint: ${oc.env:MOT_CHECKPOINT,hf://yslan/Track4D-2026/mot/track4d_mot_wan22_5b_recovery1000.safetensors}
+  manifest: ${oc.env:MOT_TRAIN_MANIFEST,data/mot_train/manifest.json}
+  output_root: outputs/mot_finetune
+  lora_rank: 1024
+  lora_targets: q,k,v,o,ffn.0,ffn.2
+  motion_hidden_dim: 1024
+  motion_ffn_dim: 4096
+  tap_layers: [7,14,22,29]
+  max_depth: 80.0
+  max_steps: 1000
+  save_every: 250
+  seed: 42
+  num_workers: 4
+  learning_rate: 0.00001
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  confidence_alpha: 0.2
+  dynamic_multiplier: 10.0
+  dynamic_threshold: 0.05
+  visibility_weight: 1.0

@@ -1,0 +1,67 @@
+run:
+  script: examples/wanvideo/model_training/train_wan_v2v.py
+  accelerate_config: examples/accelerate_configs/accelerate_config-bf16-4gpu.yaml
+  gpus: "0,1,2,3"
+  num_processes: 4
+  num_machines: 1
+  main_process_port: 29531
+  env:
+    PYTORCH_ALLOC_CONF: expandable_segments:True
+    TOKENIZERS_PARALLELISM: "false"
+    TRACK4D_FLASH_ATTN_PROVIDER: fa2
+    DIFFSYNTH_LOCAL_FILES_ONLY: "true"
+    DIFFSYNTH_SKIP_DOWNLOAD: "true"
+    DIFFSYNTH_REDIRECT_COMMON_FILES: "false"
+
+train:
+  precomputed_v2v_latent_root: ${oc.env:NCMV_LATENT_ROOT,data/ncmv_wan21_512x512x49}
+  precomputed_v2v_batch_size: 2
+  precomputed_v2v_expected_samples: 5636
+  precomputed_v2v_cache_num_frames: 49
+  precomputed_v2v_random_temporal_window: false
+  precomputed_v2v_condition_dropout_prob: 0.15
+  stream3r_default_prompt: >-
+    A geometric coordinate-map video of a dynamic 3D scene. Every visible 3D
+    location is assigned a deterministic solid color based on its world-space
+    position, and that color remains permanently attached to the same physical
+    location throughout the video. The colors represent 3D correspondence
+    rather than image coordinates, so they remain temporally consistent as
+    objects and the camera move. Sharp geometric boundaries, flat colors, no
+    textures, no gradients, no lighting effects, no reflections, no shadows,
+    no flickering, no color drift, no extra objects, and a clean high-contrast
+    visualization of the underlying 3D scene.
+  height: 512
+  width: 512
+  num_frames: 49
+  num_epochs: 1000
+  max_train_steps: 80000
+  dataset_repeat: 1
+  dataset_num_workers: 8
+  tokenizer_path: ${oc.env:WAN21_T2V_ROOT,models/Wan2.1-T2V-14B}/google/umt5-xxl
+  model_id_with_origin_paths: "${oc.env:WAN21_T2V_ROOT,models/Wan2.1-T2V-14B}:diffusion_pytorch_model*.safetensors,${oc.env:WAN21_T2V_ROOT,models/Wan2.1-T2V-14B}:models_t5_umt5-xxl-enc-bf16.pth,${oc.env:WAN21_T2V_ROOT,models/Wan2.1-T2V-14B}:Wan2.1_VAE.pth"
+  offload_models: "${oc.env:WAN21_T2V_ROOT,models/Wan2.1-T2V-14B}:Wan2.1_VAE.pth"
+  cache_default_prompt_embs: true
+  offload_t5_after_prompt_cache: true
+  learning_rate: 5.0e-5
+  lr_scheduler_type: constant_with_warmup
+  lr_warmup_steps: 500
+  lr_warmup_start_lr: 1.0e-6
+  max_grad_norm: 1.0
+  trainable_models: dit.domain_embedding
+  lora_base_model: dit
+  lora_target_modules: q,k,v,o,ffn.0,ffn.2
+  lora_rank: 64
+  lora_alpha: 64
+  remove_prefix_in_ckpt: pipe.dit.
+  output_path: outputs/train_ncmv
+  task: sft:v2v
+  model_variant: vt2v
+  v2v_concat_mode: width
+  extra_inputs: track_video
+  gradient_accumulation_steps: 2
+  save_steps: 500
+  max_checkpoints_to_keep: 5
+  seed: 0
+  use_wandb: true
+  wandb_project: track4d
+  wandb_name: ncmv-wan21-t2v14b-512x512x49-r64

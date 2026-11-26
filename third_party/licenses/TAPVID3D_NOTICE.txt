@@ -1,0 +1,7 @@
+TapVid3D evaluation utilities are distributed under the Apache License 2.0.
+The full Apache-2.0 text is included in this directory as
+DIFFSYNTH_APACHE-2.0.txt.
+
+The Aria Digital Twins, Waymo Open Dataset, and Panoptic Studio datasets each
+have separate usage terms and licenses. Users must comply with those dataset
+terms before using this software or related artifacts.

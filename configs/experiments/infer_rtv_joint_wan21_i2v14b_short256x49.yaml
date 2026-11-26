@@ -1,0 +1,57 @@
+run:
+  script: examples/wanvideo/model_inference/infer_vdpm_track_st4rtrack_xyz.py
+  accelerate_config: examples/accelerate_configs/accelerate_config-bf16-1gpu.yaml
+  gpus: "0"
+  num_processes: 1
+  num_machines: 1
+  main_process_port: 0
+  env:
+    PYTORCH_ALLOC_CONF: expandable_segments:True
+    TOKENIZERS_PARALLELISM: "false"
+    TRACK4D_FLASH_ATTN_PROVIDER: fa2
+    DIFFSYNTH_LOCAL_FILES_ONLY: "true"
+    DIFFSYNTH_SKIP_DOWNLOAD: "true"
+    DIFFSYNTH_REDIRECT_COMMON_FILES: "false"
+
+train:
+  st4rtrack_root: ${oc.env:ST4RTRACK_ROOT,data/evaluation/worldtrack_release}
+  stream3r_pred_root: ${oc.env:STREAM3R_PRED_ROOT,data/evaluation/stream3r_short256_49f}
+  output_root: outputs/rtv_joint/preds
+  data_types: [adt_mini, po_mini, pstudio_mini, ds_mini]
+  model_id_with_origin_paths: "${oc.env:WAN21_I2V_ROOT,models/Wan2.1-I2V-14B-480P}:diffusion_pytorch_model*.safetensors,${oc.env:WAN21_I2V_ROOT,models/Wan2.1-I2V-14B-480P}:models_t5_umt5-xxl-enc-bf16.pth,${oc.env:WAN21_I2V_ROOT,models/Wan2.1-I2V-14B-480P}:Wan2.1_VAE.pth,${oc.env:WAN21_I2V_ROOT,models/Wan2.1-I2V-14B-480P}:models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth"
+  tokenizer_path: ${oc.env:WAN21_I2V_ROOT,models/Wan2.1-I2V-14B-480P}/google/umt5-xxl/
+  redirect_common_files: 0
+  lora_checkpoint: ${oc.env:TRACK4D_RTV_JOINT_CHECKPOINT,hf://yslan/Track4D-2026/rtv/joint_rtv_ncmv_wan21_i2v_14b_lora_r64_step5000.safetensors}
+  lora_rank: 64
+  lora_alpha: 1.0
+  resolution: [256, 256]
+  # Historical scorecard: native short-side-256 scaffold, bucketed to 256x256/448x256.
+  diverse_resolution: true
+  require_native_resolution_match: false
+  supported_resolutions: ["256,256", "448,256"]
+  num_frames: 49
+  track_xyz_normalization: signed_log_p0_p100
+  track_xyz_quantile_low: 0.0
+  track_xyz_quantile_high: 1.0
+  xyz_video_condition_scale: 1.0
+  xyz_resize_mode: bilinear
+  predict_track_residual: true
+  residual_zero_center_normalization: true
+  residual_log_scale_factor: 3.0
+  residual_query_idx: 0
+  multimodality_tracking: true
+  cfg_scale: 1.0
+  num_inference_steps: 1
+  sigma_shift: 5.0
+  denoising_strength: 1.0
+  seed: 42
+  seed_scope: global
+  device: cuda
+  save_videos: true
+  video_out_dir: outputs/rtv_joint/videos
+  video_fps: 16
+  video_quality: 8
+  limit: 0
+  start_index: 0
+  end_index: 0
+  overwrite: false

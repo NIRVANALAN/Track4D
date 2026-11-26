@@ -1,0 +1,31 @@
+# No unpublished cluster paths. Supply local base/adapter/cache paths below.
+run:
+  script: scripts/mot/infer.py
+  direct: true
+  gpus: "0"
+  env:
+    TRACK4D_FLASH_ATTN_PROVIDER: fa2
+    DISABLE_FLASH_ATTN_3: "1"
+    DIFFSYNTH_LOCAL_FILES_ONLY: "true"
+    DIFFSYNTH_SKIP_DOWNLOAD: "true"
+    OMP_NUM_THREADS: "4"
+train:
+  wan_root: ${oc.env:WAN22_ROOT,models/Wan2.2-TI2V-5B}
+  t5_path: ${oc.env:WAN_T5_PATH,models/models_t5_umt5-xxl-enc-bf16.safetensors}
+  vae_path: ${oc.env:WAN22_VAE_PATH,models/Wan2.2_VAE.safetensors}
+  tokenizer_path: ${oc.env:WAN_TOKENIZER_ROOT,models/google/umt5-xxl}
+  checkpoint: ${oc.env:MOT_CHECKPOINT,hf://yslan/Track4D-2026/mot/track4d_mot_wan22_5b_recovery1000.safetensors}
+  cache_root: ${oc.env:MOT_CACHE_ROOT,data/evaluation/vggt_omega_worldtrack49}
+  gt_root: ${oc.env:ST4RTRACK_ROOT,data/evaluation/worldtrack_release}
+  output_root: outputs/mot_recovery1000_gate
+  datasets: [pstudio_mini, po_mini, ds_mini, adt_mini]
+  primary_resolution: [288, 512]
+  adt_resolution: [384, 384]
+  lora_rank: 1024
+  lora_targets: q,k,v,o,ffn.0,ffn.2
+  motion_hidden_dim: 1024
+  motion_ffn_dim: 4096
+  tap_layers: [7, 14, 22, 29]
+  max_depth: 80.0
+  limit: 1
+  score: 0

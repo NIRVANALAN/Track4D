@@ -1,0 +1,73 @@
+# Kubric(81->49 + 49) + TartanAir config for multimodality tracking training.
+#
+# Goals:
+# - Kubric source sequences from both 81/82-frame and 49-frame preprocessed data.
+# - Train on 49 frames by random contiguous window sampling.
+# - Include diverse resolutions needed by eval-worldtrack pipelines.
+# - Mix ratio: Kubric 80% (81f:40% + 49f:40%) + TartanAir 20%.
+
+# === Kubric paths ===
+data_root_81: ${oc.env:KUBRIC81_ROOT,data/kubric81/train_preprocessed_81frames}
+data_root_49: ${oc.env:KUBRIC49_ROOT,data/kubric49/train_preprocessed_49frames}
+preload_root_49: ${oc.env:KUBRIC49_PRELOAD_ROOT,data/kubric49/train_preprocessed_49frames}
+preload_root_81: ${oc.env:KUBRIC81_PRELOAD_ROOT,data/kubric81/train_preprocessed_81frames/xyzvid_preprocessed}
+eval_root: ${oc.env:KUBRIC49_EVAL_ROOT,data/kubric49/eval_preprocessed_49frames}
+eval_preload_root: ${oc.env:KUBRIC49_EVAL_PRELOAD_ROOT,data/kubric49/eval_preprocessed_49frames}
+
+# === TartanAir path ===
+tartanair_root: ${oc.env:TARTANAIR_ROOT,data/processed_tartanair}
+
+camera_id: null
+num_cameras: 4
+query_frame: 0
+num_views: 49
+allow_repeat: true
+
+# [W, H]
+resolution:
+  - [256, 256]
+  - [448, 256]
+  - [448, 256]
+  - [256, 256]
+
+  # - [352, 256]
+
+eval_resolution:
+  - [256, 256]
+  - [448, 256]
+
+  # - [352, 256]
+
+train_datasets:
+  # Kubric-81 (dynamic, synthetic):
+  # - 82 total frames per sequence
+  # - random contiguous 49-frame window per sample
+  #   For 480x256 we restrict start offsets to 0/16/32 to match exports; for 256x256 offsets are unrestricted
+  # - Uses pre-exported xyzvid_frame0gt(.mp4|_rev.mp4) when available for the chosen resolution.
+  #   If a resolution is not exported (e.g. 256x256), it falls back to online generation.
+  - "40_000 @ KubricMultiCameraProcessed_XYZVidFrame0GT_Preloaded_81Frames(ROOT='${data_root_81}', preload_root_base='${preload_root_81}', preload_resolution=(480,256), allowed_start_offsets_by_resolution={(448,256):(0,16,32)}, split='train', camera_id=${camera_id}, num_cameras=${num_cameras}, max_interval=1, query_frame=${query_frame}, reverse_prob=0.5, aug_crop=0, resolution=${resolution}, num_views=${num_views}, transform=ImgNorm, preserve_original_track=True, track_color_norm_mode='quantile', track_color_quantile_low=0.02, track_color_quantile_high=0.98, preload_allow_resize=True, preload_verbose=False)"
+
+  # Kubric-49 preloaded (dynamic, synthetic):
+  # - standard 49-frame source
+  # - preloaded frame0-colorized track_video for forward clips; reversed clips use online fallback
+  - "40_000 @ KubricMultiCameraProcessed_XYZVidFrame0GT_Preloaded(ROOT='${data_root_49}', preload_root='${preload_root_49}', split='train', camera_id=${camera_id}, num_cameras=${num_cameras}, max_interval=1, query_frame=${query_frame}, reverse_prob=0.5, aug_crop=0, resolution=${resolution}, num_views=${num_views}, transform=ImgNorm, preserve_original_track=True, track_color_norm_mode='quantile', track_color_quantile_low=0.02, track_color_quantile_high=0.98, preload_require_success=True)"
+
+  # TartanAir (static, synthetic):
+  # - static residual target (track == xyz_query)
+  # - static track-video target from frame-0 points
+  # - trackvid uses shared_absmax (no per-channel norm, no quantile)
+  - "20_000 @ TartanAir_Multi_WithStaticTrack(allow_repeat=${allow_repeat}, ROOT='${tartanair_root}', aug_crop=16, resolution=${resolution}, transform=ImgNorm, num_views=${num_views}, return_trackvid=True, trackvid_norm_mode='shared_absmax')"
+
+val_datasets:
+  # Keep Kubric validation with preloaded frame0-colorized track-video.
+  - "16 @ KubricMultiCameraProcessed_XYZVidFrame0GT_Preloaded(ROOT='${eval_root}', preload_root='${eval_preload_root}', split='validation', camera_id=${camera_id}, num_cameras=${num_cameras}, max_interval=1, query_frame=${query_frame}, reverse_prob=0.0, aug_crop=0, resolution=${eval_resolution}, num_views=${num_views}, transform=ImgNorm, preserve_original_track=True, track_color_norm_mode='quantile', track_color_quantile_low=0.02, track_color_quantile_high=0.98)"
+
+data_module:
+  _target_: diffsynth.data.stream3r.multiview_dust3r_datamodule.MultiViewDUSt3RDataModule
+  pin_memory: true
+  num_workers: 4
+  num_workers_val: 1
+  batch_size_per_device: 1
+  batch_size_per_device_val: 1
+  train_datasets: ${train_datasets}
+  validation_datasets: ${val_datasets}
